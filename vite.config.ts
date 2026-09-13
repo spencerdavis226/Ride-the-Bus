@@ -58,7 +58,7 @@ export default defineConfig({
         description: 'A polished mobile-first Ride the Bus card game.',
         id: base,
         display: 'standalone',
-        orientation: 'portrait',
+        orientation: 'any',
         start_url: base,
         scope: base,
         theme_color: '#042317',

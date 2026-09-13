@@ -52,6 +52,8 @@ export function PlayerEditor({ names, onChange }: { names: string[]; onChange: (
           </span>
           <input
             id={inputId}
+            aria-label={`Player ${index + 1} name`}
+            enterKeyHint="next"
             ref={(node) => {
               inputRefs.current[index] = node;
             }}

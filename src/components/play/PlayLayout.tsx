@@ -214,7 +214,7 @@ export function PlayOutcomeSlot({
   className?: string;
 }) {
   return (
-    <div className={`deal-outcome-slot ${className}`}>
+    <div role="status" aria-live="polite" aria-atomic="true" className={`deal-outcome-slot ${className}`}>
       {children}
     </div>
   );

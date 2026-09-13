@@ -19,6 +19,8 @@ type DrawerProps = {
 
 export function Drawer({ open, title, children, contentClassName = '', contentMaxHeight = '62dvh', onClose }: DrawerProps) {
   const titleId = useId();
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
   const sheetRef = useRef<HTMLDivElement>(null);
   const drawerTimerRef = useRef<number | null>(null);
   const dragRef = useRef<{
@@ -65,8 +67,8 @@ export function Drawer({ open, title, children, contentClassName = '', contentMa
     dragRef.current = null;
     detachDragListeners();
     sheet?.classList.remove('is-dragging', 'is-settling');
-    onClose();
-  }, [detachDragListeners, onClose, open]);
+    onCloseRef.current();
+  }, [detachDragListeners, open]);
 
   useEffect(() => {
     if (open) {
@@ -97,6 +99,9 @@ export function Drawer({ open, title, children, contentClassName = '', contentMa
   useEffect(() => {
     if (!open) return;
     const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const appRoot = document.getElementById('root');
+    const wasInert = appRoot?.inert ?? false;
+    if (appRoot) appRoot.inert = true;
     const selector = 'button:not(:disabled), [href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])';
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') requestClose();
@@ -122,6 +127,7 @@ export function Drawer({ open, title, children, contentClassName = '', contentMa
     return () => {
       document.removeEventListener('keydown', onKeyDown);
       window.cancelAnimationFrame(frame);
+      if (appRoot) appRoot.inert = wasInert;
       if (previousFocus?.isConnected) previousFocus.focus();
     };
   }, [open, requestClose]);

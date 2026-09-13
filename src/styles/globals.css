@@ -585,7 +585,7 @@ html.rtb-document-scroll .app-shell[data-phase="setup"] .setup-editor {
 .drawer-content {
   color: var(--rtb-text);
   overscroll-behavior: contain;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
   -webkit-overflow-scrolling: touch;
 }
 
@@ -596,16 +596,16 @@ html.rtb-document-scroll .app-shell[data-phase="setup"] .setup-editor {
 }
 
 .app-shell .overflow-y-auto {
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
 }
 
 .app-shell .turn-rail {
-  touch-action: pan-x;
+  touch-action: pan-x pinch-zoom;
 }
 
 html.rtb-document-scroll .app-shell .overflow-y-auto {
   overscroll-behavior: auto;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
 }
 
 .drawer-content section,
@@ -2157,3 +2157,58 @@ html.rtb-document-scroll .app-shell .overflow-y-auto {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* Keep controls reachable and sheets readable across tablet window sizes. */
+button:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid var(--rtb-focus);
+  outline-offset: 3px;
+}
+.drawer-sheet {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - env(safe-area-inset-top, 0px) - 12px);
+  border-radius: 1.5rem 1.5rem 0 0;
+}
+.drawer-sheet > :not(.drawer-content) { flex-shrink: 0; }
+.drawer-content { min-height: 0; overscroll-behavior: contain; }
+.setup-footer, .deal-action-zone {
+  padding-bottom: max(1rem, calc(var(--rtb-safe-bottom) + 0.65rem));
+}
+.bus-rider-list { overscroll-behavior: contain; }
+@media (min-width: 700px) {
+  .safe-screen > div { max-width: 90rem; }
+  .setup-screen { width: min(100%, 58rem); margin-inline: auto; }
+  .setup-table-header { padding: 1.5rem; }
+  .setup-editor { padding: 1.25rem; }
+  .player-editor { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+  .player-editor > * { margin-top: 0 !important; }
+  .player-input { min-height: 3.5rem; }
+  .setup-footer { gap: 0.75rem; padding-top: 0.5rem; }
+  .deal-action-zone { width: min(100%, 52rem); align-self: center; }
+  .deal-nav { padding-inline: 1rem; }
+  .drawer-sheet { max-width: 42rem; margin-inline: auto; }
+}
+@media (min-width: 950px) and (orientation: landscape) and (min-height: 600px) {
+  .deal-layout .deal-turn-main, .table-turn-main {
+    display: grid;
+    grid-template-columns: minmax(14rem, 0.8fr) minmax(0, 1.2fr);
+    align-items: center;
+    gap: 2rem;
+  }
+  .deal-layout .deal-hero, .table-hero { align-self: center; }
+  .deal-layout .deal-stage, .table-stage { height: 100%; }
+  .table-focus-card { min-height: 0; max-width: 95%; height: min(90%, 32rem); }
+  .deal-player-name { font-size: clamp(3rem, 6vw, 5.5rem) !important; }
+  .table-row-title { font-size: clamp(3rem, 5vw, 5rem) !important; }
+}
+@media (hover: hover) and (pointer: fine) {
+  button:not(:disabled):hover { filter: brightness(1.08); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .setup-table { animation: setup-arrive 220ms ease-out both; }
+  @keyframes setup-arrive { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+}
+
+.deal-nav button { min-width: 44px; min-height: 44px; }
+.bus-rider-list { align-content: safe center; }

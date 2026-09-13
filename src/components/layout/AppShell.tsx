@@ -37,6 +37,9 @@ export function AppShell({ children }: { children: ReactNode }) {
     const themeClasses = themes.map((theme) => theme.className);
     root.classList.remove(...themeClasses);
     root.classList.add(themeClass);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute(
+      'content', getComputedStyle(root).getPropertyValue('--rtb-app-bg').trim()
+    );
     root.classList.toggle('rtb-document-scroll', isSetup);
     if (!isSetup) {
       window.scrollTo(0, 0);

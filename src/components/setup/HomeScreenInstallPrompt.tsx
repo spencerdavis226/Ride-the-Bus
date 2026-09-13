@@ -60,7 +60,7 @@ export function HomeScreenInstallPrompt() {
             number={1}
             icon={<Share size={20} strokeWidth={2.5} />}
             title="Tap Share"
-            body="Use Safari's share button in the bottom toolbar."
+            body="Use Safari’s Share button. On iPad it’s usually at the top; on iPhone, look in the toolbar or More menu."
           />
           <InstallStep
             number={2}
@@ -72,9 +72,12 @@ export function HomeScreenInstallPrompt() {
             number={3}
             icon={<Check size={21} strokeWidth={2.8} />}
             title="Tap Add"
-            body="Ride the Bus will open full screen from your Home Screen."
+            body="If shown, keep Open as Web App turned on, then tap Add. Launch from your Home Screen in either orientation."
           />
         </ol>
+        <p className="text-sm leading-relaxed text-[var(--rtb-text-muted)]">
+          Open once online to prepare offline play. Games save on this device; your Safari game may not carry into the installed app.
+        </p>
       </Drawer>
     </>
   );

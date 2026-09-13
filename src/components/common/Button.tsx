@@ -23,7 +23,8 @@ const variants: Record<ButtonVariant, string> = {
 export function Button({ className = '', variant = 'primary', children, ...props }: ButtonProps) {
   return (
     <button
-      className={`tap-target rounded-2xl px-5 text-center text-sm outline-none transition-[transform,box-shadow] duration-100 focus-visible:ring-2 focus-visible:ring-[var(--rtb-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--rtb-app-bg)] ${variants[variant]} ${className}`}
+      type="button"
+      className={`tap-target rounded-2xl px-5 text-center text-sm outline-none transition-[transform,box-shadow] duration-100 focus-visible:ring-2 focus-visible:ring-[var(--rtb-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--rtb-app-bg)] disabled:cursor-not-allowed disabled:opacity-40 ${variants[variant]} ${className}`}
       {...props}
     >
       {children}

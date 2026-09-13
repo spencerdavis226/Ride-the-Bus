@@ -106,10 +106,6 @@ export function startIOSPwaGuards() {
   let setupKeyboardPollId: number | null = null;
   let setupKeyboardResetIds: number[] = [];
 
-  const prevent = (event: Event) => {
-    event.preventDefault();
-  };
-
   const clearSetupKeyboardReset = () => {
     setupKeyboardResetIds.forEach((timerId) => window.clearTimeout(timerId));
     setupKeyboardResetIds = [];
@@ -201,10 +197,8 @@ export function startIOSPwaGuards() {
   const onTouchMove = (event: TouchEvent) => {
     if (!isRigidScrollPhase()) return;
 
-    if (event.touches.length > 1) {
-      event.preventDefault();
-      return;
-    }
+    // Leave pinch zoom and navigation within a zoomed page to Safari.
+    if (event.touches.length > 1 || (viewport?.scale ?? 1) > 1) return;
 
     const currentX = event.touches[0]?.clientX ?? touchState.x;
     const currentY = event.touches[0]?.clientY ?? touchState.y;
@@ -252,9 +246,6 @@ export function startIOSPwaGuards() {
     }
   };
 
-  document.addEventListener('gesturestart', prevent, { passive: false });
-  document.addEventListener('gesturechange', prevent, { passive: false });
-  document.addEventListener('gestureend', prevent, { passive: false });
   document.addEventListener('focusin', onFocusIn);
   document.addEventListener('focusout', onFocusOut);
   document.addEventListener('touchstart', onTouchStart, { passive: true });

@@ -76,3 +76,21 @@ Before sharing a beta build, run the device checklist in [docs/BETA_QA_CHECKLIST
 GitHub Actions deploys the Vite build to GitHub Pages on pushes to `main` or `master`.
 
 The Vite base path defaults to `/Ride-the-Bus/`. If the repository name is different, the GitHub Actions build automatically uses `GITHUB_REPOSITORY` to set the deployed base path.
+
+
+### Tablet and Home Screen support
+
+On iPhone or iPad, open the game in Safari, choose Share → Add to Home Screen,
+keep **Open as Web App** enabled if offered, and tap Add. Open once online to
+prepare offline play. Saved games belong to the current browser or installed app.
+The installed app supports portrait and landscape; iPad split-view uses the compact layout.
+Small phones still request portrait in short landscape windows.
+
+The interface respects Reduce Motion and supports pinch zoom, keyboard navigation,
+and accessible modal drawers. Tablet landscape places Deal and Table summaries
+beside the cards. Apple installation and physical-device keyboard/safe-area behavior
+should also be checked on actual hardware when releasing.
+
+Run `npx playwright install chromium webkit` once, then `npm run test:e2e` for
+phone/tablet layout, interaction, rotation, reduced-motion, and focus checks in
+Chromium and iPad-emulated WebKit. The test server starts automatically.
