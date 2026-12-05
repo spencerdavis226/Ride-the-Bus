@@ -41,6 +41,7 @@ export const rulesByPhase: Record<RulesPhase, RulesPhaseContent> = {
     rules: [
       { text: 'Right guess → Give drinks.', tone: 'correct' },
       { text: 'Wrong guess → Take drinks.', tone: 'incorrect' },
+      { text: 'Same doubles the drinks. Card 3 matching a pair in hand triples them (9).' },
       { text: 'Join from Players: catch up on past rounds without awards, then guess at the end of this round.' },
       { text: 'Players can leave anytime. Their cards leave play; extra decks join only the undrawn shoe when needed.' },
     ],

@@ -545,7 +545,7 @@ export function applyBusGuess(state: GameState, guess: BusGuess, rng: () => numb
     });
   }
 
-  const units = busFailureUnits(positionIndex, score.actual, guess === 'same');
+  const units = busFailureUnits(positionIndex, score.actual, guess === 'same', score.tripleSame);
   const assignment: DrinkAssignment = {
     playerId: 'bus-riders',
     playerName: 'Riders',
