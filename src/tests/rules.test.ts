@@ -34,6 +34,13 @@ describe('deal scoring', () => {
     expect(scoreInsideOutsideSame('same', card('5', 5), card('9', 9), card('7', 7))).toMatchObject({ correct: false, units: 3 });
   });
 
+  it('triples inside outside same when all three cards match', () => {
+    expect(scoreInsideOutsideSame('same', card('5', 5), card('5', 5), card('5', 5))).toMatchObject({ correct: true, units: 9, tripleSame: true });
+    expect(scoreInsideOutsideSame('outside', card('5', 5), card('5', 5), card('5', 5))).toMatchObject({ correct: false, units: 9, tripleSame: true });
+    expect(scoreInsideOutsideSame('same', card('5', 5), card('9', 9), card('9', 9))).toMatchObject({ correct: true, units: 6, tripleSame: false });
+    expect(scoreInsideOutsideSame('outside', card('5', 5), card('5', 5), card('7', 7))).toMatchObject({ correct: true, units: 3 });
+  });
+
   it('uses ace-low rank values on September 1 when comparing cards', () => {
     const aceLowDay = new Date('2026-09-01T12:00:00');
     expect(isAceLowDate(aceLowDay)).toBe(true);
@@ -47,6 +54,7 @@ describe('deal scoring', () => {
   it('applies bus same-card double rules only on same-card misses', () => {
     expect(busFailureUnits(1, 'same', false)).toBe(4);
     expect(busFailureUnits(2, 'same', false)).toBe(6);
+    expect(busFailureUnits(2, 'same', false, true)).toBe(9);
     expect(busFailureUnits(1, 'higher', true)).toBe(2);
     expect(busFailureUnits(2, 'inside', true)).toBe(3);
   });
